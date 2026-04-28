@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WOLF LABS | HR Case Study: The Brilliant Jerk</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { display: ['Montserrat', 'sans-serif'], body: ['Inter', 'sans-serif'], code: ['Fira Code', 'monospace'] },
+                    colors: { 
+                        brand: '#005A99', /* Deep Corporate Blue */
+                        accent: '#D4AF37', /* Executive Gold */
+                        correct: '#10b981', 
+                        incorrect: '#ef4444',
+                        textDim: '#94a3b8'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --brand-main: #005A99; 
+            --accent: #D4AF37; 
+            --darkBase: #060B14; 
+            --darkPanel: #0F172A; 
+            --darkBorder: rgba(255, 255, 255, 0.15);
+            --correct: #10b981;
+            --incorrect: #ef4444;
+            --font-display: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+        body { background-color: var(--darkBase); color: #f8fafc; font-family: var(--font-body); overflow: hidden; height: 100vh; width: 100vw; display: flex; flex-direction: column; }
+
+        /* DYNAMIC BACKGROUND */
+        .ambient-bg { position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at center, #0F172A 0%, #060B14 100%); overflow: hidden; }
+        .grid-overlay { position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px); animation: gridMove 20s linear infinite; opacity: 0.4;}
+        @keyframes gridMove { 0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); } 100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); } }
+
+        /* NAVBAR */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 0 30px; height: 75px; background: rgba(6, 11, 20, 0.85); backdrop-filter: blur(20px); position: fixed; top: 15px; left: 50%; transform: translateX(-50%); width: 96%; z-index: 100; border: 1px solid var(--darkBorder); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .logo { font-family: var(--font-display); font-size: 1.2rem; font-weight: 900; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; color: #fff;}
+        .logo i { color: var(--accent); }
+        .logo span { background: var(--brand-main); padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); }
+        .teacher-tool { background: rgba(255,255,255,0.05); border: 1px solid var(--darkBorder); color: var(--textDim); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; font-size: 1rem;}
+        .teacher-tool:hover { background: var(--brand-main); color: #fff; border-color: var(--brand-main); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,90,153,0.5);}
+
+        /* LAYOUT & SLIDES */
+        .main-container { flex: 1; padding: 110px 5% 100px 5%; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; transition: transform 0.4s ease; z-index: 10; }
+        .main-container::-webkit-scrollbar { display: none; }
+        .slide { width: 100%; max-width: 1000px; margin: auto; display: none; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transform: translateY(20px); transition: 0.5s ease; padding: 40px 0; }
+        .slide.active { display: flex; opacity: 1; transform: translateY(0); }
+        .slide::before, .slide::after { content: ''; flex: 1 0 auto; }
+
+        /* UI COMPONENTS */
+        .glass-panel { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(20px); border: 1px solid var(--darkBorder); border-top: 4px solid var(--brand-main); padding: 50px; border-radius: 20px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        h1 { font-family: var(--font-display); font-size: 4rem; color: #fff; line-height: 1.1; margin-bottom: 20px; text-align: center; text-transform: uppercase; letter-spacing: -1px;}
+        h2 { font-family: var(--font-display); font-size: 2rem; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 15px; text-transform: uppercase;}
+        
+        .btn-gold { background: linear-gradient(135deg, var(--accent), #B49020); color: #060B14 !important; padding: 18px 45px; border: none; border-radius: 50px; font-weight: 900; font-family: var(--font-display); text-transform: uppercase; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3); letter-spacing: 1px;}
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6); filter: brightness(1.1); }
+        
+        .btn-outline { background: rgba(0,0,0,0.4); border: 2px solid var(--darkBorder); color: #fff; padding: 15px 35px; border-radius: 50px; font-weight: 700; font-family: var(--font-display); text-transform: uppercase; cursor: pointer; transition: 0.3s;}
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(212,175,55,0.1); transform: translateY(-2px);}
+
+        .input-tech { background: #121212; border: 2px solid var(--darkBorder); border-radius: 16px; padding: 18px 24px; color: #FFFFFF; font-size: 1.3rem; width: 100%; max-width: 450px; text-align: center; transition: 0.3s; font-family: var(--font-code); font-weight: bold;}
+        .input-tech:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); outline: none; }
+
+        /* INBOX UI */
+        .inbox-window { width: 100%; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+        .inbox-header { background: #f1f5f9; padding: 15px 20px; border-bottom: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: center; color: #475569;}
+        .inbox-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .inbox-meta { padding: 20px; border-bottom: 1px solid #e2e8f0; color: #334155; font-family: var(--font-body);}
+        .inbox-body { padding: 30px; color: #1e293b; font-family: var(--font-body); font-size: 1.15rem; line-height: 1.7;}
+        .highlight-red { background: rgba(239, 68, 68, 0.15); color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-weight: 600;}
+
+        /* VOCAB GRID */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; width: 100%; }
+        .vocab-card { background: rgba(0,0,0,0.5); border: 1px solid var(--darkBorder); padding: 30px 20px; border-radius: 16px; text-align: center; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden; }
+        .vocab-card:hover { border-color: var(--accent); background: rgba(212,175,55,0.05); transform: translateY(-5px); }
+        .vocab-card i { font-size: 3rem; color: var(--brand-main); margin-bottom: 15px; transition: 0.3s;}
+        .vocab-card:hover i { color: var(--accent); transform: scale(1.1);}
+
+        /* AUDIO WAVE */
+        .audio-wave { display: flex; align-items: center; gap: 6px; height: 50px; justify-content: center; margin-bottom: 20px;}
+        .wave-bar { width: 8px; background: var(--brand-main); border-radius: 4px; animation: wave 1s ease-in-out infinite; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; } .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; } .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; } .wave-bar:nth-child(7) { animation-delay: 0.6s; }
+        @keyframes wave { 0%, 100% { height: 15px; } 50% { height: 50px; } }
+
+        /* SPEAKING HUB */
+        .speaking-hub { margin-top: 30px; padding: 30px; background: rgba(0,0,0,0.6); border-radius: 20px; border-left: 5px solid var(--accent); text-align: left; width: 100%; display: none; animation: popIn 0.4s ease; box-shadow: inset 0 0 30px rgba(0,0,0,0.5);}
+        .starter-btn { background: rgba(212, 175, 55, 0.15); border: 1px dashed var(--accent); color: var(--accent); padding: 10px 20px; border-radius: 50px; cursor: pointer; transition: 0.3s; font-family: var(--font-code); font-weight: 600; margin-top: 15px; display: inline-flex; align-items: center; gap: 8px;}
+        .starter-btn:hover { background: var(--accent); color: #000; }
+        .starter-content { display: none; margin-top: 15px; padding: 20px; background: rgba(0,0,0,0.8); border-left: 4px solid var(--brand-main); border-radius: 8px; color: #fff; font-family: var(--font-code); font-weight: bold; font-size: 1.2rem; animation: popIn 0.3s ease;}
+
+        /* MCQ */
+        .mcq-btn { width: 100%; text-align: left; padding: 20px 25px; background: rgba(0,0,0,0.4); border: 2px solid var(--darkBorder); border-radius: 15px; font-size: 1.1rem; font-weight: 500; color: #fff; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 15px; margin-bottom: 12px; }
+        .mcq-btn:hover { background: rgba(255,255,255,0.05); border-color: var(--brand-main); transform: translateX(5px);}
+        .mcq-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--correct); pointer-events: none; color: var(--correct);}
+        .mcq-btn.incorrect { background: rgba(239, 68, 68, 0.2); border-color: var(--incorrect); pointer-events: none; animation: shake 0.4s; color: var(--incorrect);}
+
+        /* DRAG AND DROP (SYNTAX) */
+        .drop-zone { min-height: 100px; border: 3px dashed var(--darkBorder); border-radius: 20px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 20px; margin-bottom: 20px; width: 100%; background: rgba(0,0,0,0.3); transition: 0.3s;}
+        .drop-zone.success { border-color: var(--correct); background: rgba(16, 185, 129, 0.1); border-style: solid; }
+        .word-chip { padding: 12px 25px; background: var(--darkPanel); border: 2px solid var(--darkBorder); border-radius: 12px; cursor: pointer; font-weight: 600; transition: 0.2s; color: #fff; font-size: 1.2rem; font-family: var(--font-code);}
+        .word-chip:hover { background: var(--accent); color: #000; border-color: var(--accent); transform: translateY(-3px);}
+        .word-chip.used { opacity: 0.2; pointer-events: none; transform: none; }
+
+        /* PROS & CONS DRAG */
+        .pc-container { display: flex; gap: 20px; width: 100%; align-items: stretch; margin-top: 20px; flex-wrap: wrap;}
+        .pc-zone { flex: 1; min-width: 300px; background: rgba(0,0,0,0.4); border: 2px dashed var(--darkBorder); border-radius: 16px; padding: 20px; min-height: 250px; transition: 0.3s;}
+        .pc-zone.pro { border-color: rgba(16, 185, 129, 0.5); }
+        .pc-zone.con { border-color: rgba(239, 68, 68, 0.5); }
+        .pc-chip { background: var(--darkPanel); border: 1px solid var(--darkBorder); padding: 15px; border-radius: 10px; margin-bottom: 10px; cursor: grab; font-weight: 500; font-size: 1rem; border-left: 4px solid var(--brand-main); box-shadow: 0 5px 15px rgba(0,0,0,0.3);}
+        .pc-chip:active { cursor: grabbing; transform: scale(0.98);}
+
+        /* AGREE / DISAGREE SCALE */
+        .agree-container { display: flex; gap: 15px; width: 100%; max-width: 800px; margin: 0 auto; justify-content: center;}
+        .agree-btn { padding: 20px; font-weight: 800; font-size: 1.1rem; font-family: var(--font-display); border-radius: 16px; border: 2px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.5); transition: 0.3s; flex: 1; cursor: pointer; color: #fff;}
+        .agree-btn:hover { transform: translateY(-5px); border-color: var(--textDim); }
+        .agree-btn.selected.disagree { background: var(--incorrect); border-color: var(--incorrect); color: #fff; transform: scale(1.05);}
+        .agree-btn.selected.neutral { background: #f59e0b; border-color: #f59e0b; color: #fff; transform: scale(1.05);}
+        .agree-btn.selected.agree { background: var(--correct); border-color: var(--correct); color: #000; transform: scale(1.05);}
+        .agree-container.locked .agree-btn:not(.selected) { opacity: 0.3; pointer-events: none; filter: grayscale(100%);}
+
+        /* RPG CARDS */
+        .rpg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; margin-top: 20px;}
+        .rpg-card { background: rgba(0,0,0,0.5); border: 2px solid var(--darkBorder); border-radius: 16px; padding: 30px; text-align: center; cursor: pointer; transition: 0.3s;}
+        .rpg-card:hover { border-color: var(--brand-main); background: rgba(0,90,153,0.1); transform: translateY(-5px);}
+        .rpg-card.selected { border-color: var(--accent); background: rgba(212,175,55,0.15); pointer-events: none; transform: scale(1.02); box-shadow: 0 0 30px rgba(212,175,55,0.3);}
+        .rpg-card.dimmed { opacity: 0.3; pointer-events: none; filter: grayscale(100%);}
+
+        /* PHONE SIMULATOR */
+        .phone-ui { width: 100%; max-width: 380px; height: 600px; background: #0f172a; border: 12px solid #1e293b; border-radius: 45px; position: relative; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.9); }
+        .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 25px; background: #1e293b; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; z-index: 20; box-shadow: inset 0 0 5px rgba(0,0,0,0.5);}
+        .phone-chat-area { flex: 1; padding: 20px; padding-top: 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; scrollbar-width: none; background: #0f172a;}
+        .phone-msg { padding: 12px 18px; border-radius: 18px; max-width: 85%; font-size: 1.05rem; line-height: 1.4; animation: popIn 0.3s ease-out forwards; font-weight: 500; text-align: left; }
+        .msg-received { background: #334155; color: #fff; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+        .msg-sent { background: var(--brand-main); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 700; display: none;}
+        .msg-sent.visible { display: block; }
+        .typing-indicator { display: flex; gap: 6px; padding: 16px 20px; background: #334155; border-radius: 18px; align-self: flex-start; border-bottom-left-radius: 4px; animation: popIn 0.3s ease-out forwards; display: none;}
+        .typing-indicator.visible { display: flex; }
+        .dot { width: 8px; height: 8px; background: #9ca3af; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+        .dot:nth-child(1) { animation-delay: -0.32s; } .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        /* DATA RECOVERY */
+        select { appearance: none; background: rgba(0,0,0,0.6); border: 2px solid var(--darkBorder); color: var(--accent); padding: 0.2rem 1rem; border-radius: 0.5rem; outline: none; font-family: 'Fira Code', monospace; cursor: pointer; transition: all 0.3s; font-size: 1.2rem; font-weight: bold; text-align: center;}
+        select:focus, select:hover { border-color: var(--accent); background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);}
+
+        /* ANIMATIONS */
+        @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);} }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* FOOTER NAV */
+        .footer { position: fixed; bottom: 0; left: 0; width: 100%; height: 85px; background: rgba(6, 11, 20, 0.95); backdrop-filter: blur(20px); display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 150; border-top: 1px solid rgba(255,255,255,0.05); }
+        .nav-btn { background: transparent; border: none; color: #94a3b8; padding: 10px 20px; font-weight: 800; cursor: pointer; transition: 0.3s; font-family: var(--font-code); display: flex; align-items: center; gap: 8px;}
+        .nav-btn:hover:not(:disabled) { color: #fff; }
+        .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .nav-btn.next { background: var(--brand-main); color: #fff; border-radius: 12px; padding: 12px 30px; border: 1px solid rgba(255,255,255,0.2);}
+        .nav-btn.next:hover:not(:disabled) { background: #00447A; transform: translateY(-2px);}
+        .progress-bar { position: fixed; bottom: 85px; left: 0; height: 4px; background: var(--accent); transition: width 0.3s ease; z-index: 151; box-shadow: 0 0 10px var(--accent);}
+
+        /* SIDEBARS */
+        .sidebar { position: fixed; top: 0; right: -500px; width: 450px; max-width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.98); z-index: 2000; padding: 100px 40px 40px; transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1); border-left: 1px solid var(--darkBorder); box-shadow: -20px 0 50px rgba(0,0,0,0.8);}
+        .sidebar.open { right: 0; }
+        .sidebar.left { left: -500px; right: auto; border-left: none; border-right: 1px solid var(--darkBorder); box-shadow: 20px 0 50px rgba(0,0,0,0.8); }
+        .sidebar.left.open { left: 0; }
+        .sidebar-close { position: absolute; top: 20px; left: 20px; background: transparent; border: none; color: var(--textDim); font-size: 1.5rem; cursor: pointer; }
+        .sidebar-close:hover { color: var(--incorrect); }
+
+        /* MODALS */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: 0.3s;}
+        .modal-box { background: var(--darkPanel); border-top: 4px solid var(--accent); border-radius: 20px; padding: 40px; max-width: 550px; width: 100%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.8); transform: scale(0.95); transition: 0.3s; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+
+        /* PRAISE ALERT */
+        .praise-alert { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%) scale(0.8); opacity: 0; pointer-events: none; z-index: 9999; font-family: var(--font-display); font-weight: 900; font-size: 4rem; color: var(--accent); text-transform: uppercase; text-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 40px rgba(212,175,55,0.6); text-align: center;}
+        .praise-alert.show { animation: popPraise 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes popPraise { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } 20% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); } 80% { opacity: 1; transform: translate(-50%, -70%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -100%) scale(0.9); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+    <div class="grid-overlay"></div>
+    <div class="damage-flash" id="damageFlash" style="position: fixed; inset: 0; background: rgba(239, 68, 68, 0.2); z-index: 4000; pointer-events: none; display: none;"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo"><i class="fa-solid fa-briefcase"></i> WOLF LABS <span>CASE STUDY</span></div>
+        <div class="nav-controls">
+            <button class="teacher-tool" onclick="toggleSidebar('teacher-hud')" title="Consultant's Dashboard"><i class="fa-solid fa-sliders"></i></button>
+            <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 5px;"></div>
+            <button class="teacher-tool" onclick="toggleSidebar('whiteboard')" title="Whiteboard"><i class="fa-solid fa-pen"></i></button>
+            <button class="teacher-tool" onclick="document.documentElement.requestFullscreen().catch(()=>{})" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+        </div>
+    </nav>
+
+    <!-- TEACHER HUD (LEFT) -->
+    <div id="teacher-hud" class="sidebar left">
+        <button class="sidebar-close" onclick="toggleSidebar('teacher-hud')"><i class="fa-solid fa-xmark"></i></button>
+        <h2 style="font-size: 1.5rem; justify-content: flex-start; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 25px; color: #fff; font-family: var(--font-display);">TEACHER DASHBOARD</h2>
+        
+        <p style="font-family: var(--font-code); color: var(--accent); font-size: 0.8rem; margin-bottom: 10px; letter-spacing: 2px;">SESSION TIMER</p>
+        <div id="dmTimer" style="font-family: var(--font-display); font-size: 4.5rem; font-weight: 900; color: #fff; margin-bottom: 15px; text-shadow: 0 0 20px rgba(0,0,0,0.5);">00:60</div>
+        <button class="btn-outline" style="width: 100%; padding: 15px; margin-bottom: 30px; border-color: var(--brand-main); color: var(--brand-main);" onclick="startTimer()">Start 60s Timer</button>
+        
+        <p style="font-family: var(--font-code); color: var(--accent); font-size: 0.8rem; margin-bottom: 10px; letter-spacing: 2px;">ACTIONS</p>
+        <button class="btn-outline" style="width: 100%; padding: 15px; margin-bottom: 15px; border-color: var(--accent); color: var(--accent); background: rgba(212,175,55,0.1);" onclick="triggerPraise('BRILLIANT POINT!')"><i class="fa-solid fa-star mr-2"></i> Praise Student</button>
+        
+        <div class="mt-8 bg-black/40 border border-white/10 p-5 rounded-xl border-l-4 border-l-brand-main text-sm text-slate-300 leading-relaxed">
+            <strong class="text-brand-main block mb-2">💡 Roleplay Tips:</strong>
+            Use the "Devil's Advocate" approach. Always challenge the student's decision. If they fire the guy, act as the angry guy. If they keep him, act as the angry team.
+        </div>
+    </div>
+
+    <!-- WHITEBOARD (RIGHT) -->
+    <div id="whiteboard" class="sidebar">
+        <button class="sidebar-close" onclick="toggleSidebar('whiteboard')"><i class="fa-solid fa-xmark"></i></button>
+        <h2 style="text-align: left; color: #fff; font-size: 1.5rem; justify-content: flex-start; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">BOARDROOM NOTES</h2>
+        <textarea style="width: 100%; height: calc(100% - 100px); background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; color: var(--accent); font-family: var(--font-code); font-size: 1.1rem; resize: none;" placeholder="// Type vocabulary corrections or student errors here during the debate..."></textarea>
+    </div>
+
+    <!-- VOCAB MODAL -->
+    <div class="modal-overlay" id="vocab-modal">
+        <div class="modal-box">
+            <button class="sidebar-close" style="top: 15px; right: 15px; left: auto;" onclick="closeModal('vocab-modal')"><i class="fa-solid fa-times"></i></button>
+            <p style="font-family: var(--font-code); color: var(--accent); font-size: 0.8rem; margin-bottom: 10px; letter-spacing: 2px;">CORPORATE GLOSSARY</p>
+            <h1 id="v-word" style="text-align: left; margin-bottom: 5px; color: var(--brand-main); font-size: 2.8rem;">Word</h1>
+            <span id="v-phonetic" style="font-family: var(--font-code); color: var(--textDim); font-size: 1.1rem; display: block; margin-bottom: 20px;">/phonetic/</span>
+            <p id="v-def" style="font-size: 1.2rem; color: #fff; line-height: 1.5; border-left: 4px solid var(--accent); padding-left: 15px; text-align: left; margin-bottom: 20px;">Definition</p>
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                <p id="v-ctx" style="font-style: italic; color: var(--textDim); font-size: 1rem; margin: 0; text-align: left;">"Context"</p>
+            </div>
+            <div style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); padding: 20px; border-radius: 12px;">
+                <span style="color: var(--accent); font-family: var(--font-code); font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 8px; text-transform: uppercase;"><i class="fa-solid fa-microphone"></i> Discussion</span>
+                <p id="v-q" style="color: #fff; font-size: 1.1rem; font-weight: 600; margin: 0; text-align: left;">Question?</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="praise-alert" id="praise-alert">OUTSTANDING!</div>
+
+    <!-- MAIN SLIDES CONTAINER (25 SLIDES) -->
+    <main class="main-container" id="slides-container">
+
+        <!-- 1. TEACHER'S GUIDE -->
+        <div class="slide active">
+            <div class="glass-panel text-left w-full max-w-4xl">
+                <h2 style="color: #fff; justify-content: flex-start; margin-bottom: 10px;"><i class="fa-solid fa-chalkboard-user text-brand-main"></i> TEACHER PROTOCOL</h2>
+                <div class="bg-black/40 border-l-4 border-brand-main p-8 rounded-2xl mb-8 border border-white/10 mt-6 space-y-4">
+                    <p class="text-xl font-bold text-brand-main uppercase tracking-widest font-display">Case Study: The Brilliant Jerk (B1/B2+)</p>
+                    <p class="text-lg text-slate-300 leading-relaxed"><i class="fa-solid fa-bullseye text-accent w-6"></i> <strong>Goal:</strong> 60 minutes of deep corporate analysis. The student plays the CHRO. They must analyze a toxic employee situation, weigh pros and cons, and defend a decision.</p>
+                    <p class="text-lg text-slate-300 leading-relaxed"><i class="fa-solid fa-book text-accent w-6"></i> <strong>Grammar Focus:</strong> <em>Second Conditional</em> (If we fired him...) and <em>Hedging/Diplomatic Language</em>.</p>
+                    <p class="text-lg text-slate-300 leading-relaxed"><i class="fa-solid fa-masks-theater text-accent w-6"></i> <strong>Your Role:</strong> Act as the demanding CEO or the "Devil's Advocate". Push back to force argument and conversation.</p>
+                </div>
+                <button class="btn-gold w-full text-lg py-5" onclick="nextSlide()">INITIATE BRIEFING</button>
+            </div>
+        </div>
+
+        <!-- 2. COVER -->
+        <div class="slide">
+            <div class="text-center w-full max-w-3xl">
+                <i class="fa-solid fa-folder-open text-[7rem] text-accent mb-6 filter drop-shadow-[0_0_30px_rgba(212,175,55,0.4)]"></i>
+                <p class="font-code text-brand-main tracking-[0.3em] font-bold text-sm mb-4">CONFIDENTIAL HR DOSSIER</p>
+                <h1 class="text-6xl md:text-7xl mb-4 font-black">THE BRILLIANT <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-600">JERK</span></h1>
+                <p class="text-xl text-slate-400 mb-12">Ethics vs. Profit: A Corporate Dilemma</p>
+                
+                <div class="glass-panel p-8 w-full max-w-md mx-auto text-center border-t-accent">
+                    <input type="text" id="s-name" class="input-tech w-full mb-6" placeholder="Enter Director's Name..." onkeypress="if(event.key==='Enter') saveNameAndStart()">
+                    <button class="btn-gold w-full" onclick="saveNameAndStart()">OPEN FILE <i class="fa-solid fa-lock-open ml-2"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ICEBREAKER -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-3xl">
+                <h2><i class="fa-solid fa-handshake"></i> INITIAL ASSESSMENT</h2>
+                <p class="mb-10 text-xl font-medium text-white">Director <span class="dyn-name text-brand-main font-bold"></span>, before we open the case, tell us:</p>
+                <p class="text-3xl font-display font-black text-white mb-12">Have you ever worked with a "brilliant jerk"?</p>
+                
+                <div class="flex justify-center gap-6 w-full mb-8">
+                    <button class="btn-outline flex-1" onclick="genericCorrect('hub-ice')">YES, IT WAS A NIGHTMARE</button>
+                    <button class="btn-outline flex-1" onclick="genericCorrect('hub-ice')">NO, I'VE BEEN LUCKY</button>
+                </div>
+
+                <div class="speaking-hub" id="hub-ice">
+                    <p class="text-lg"><strong>Consultant's Notes:</strong> If yes, what did they do? If no, what is the worst behavior you CAN imagine in an office?</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">PROCEED</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. THE INBOX (The Problem) -->
+        <div class="slide">
+            <div class="w-full max-w-4xl mx-auto">
+                <h2 class="text-left justify-start mb-6"><i class="fa-solid fa-envelope"></i> INBOX: URGENT</h2>
+                
+                <div class="inbox-window">
+                    <div class="inbox-header">
+                        <div class="inbox-dot bg-red-400"></div><div class="inbox-dot bg-yellow-400"></div><div class="inbox-dot bg-green-400"></div>
+                        <span class="ml-2 font-semibold text-sm">Corporate Mail - Secure</span>
+                    </div>
+                    <div class="inbox-meta bg-slate-50">
+                        <p class="mb-2"><strong>From:</strong> Richard Sterling (CEO)</p>
+                        <p class="mb-2"><strong>To:</strong> <span class="dyn-name font-bold text-brand-main">CHRO</span></p>
+                        <p class="text-red-600 font-bold"><strong>Subject: ISSUE WITH MARK (TOP SALESMAN)</strong></p>
+                    </div>
+                    <div class="inbox-body bg-white">
+                        <p class="mb-4">Director <span class="dyn-name"></span>,</p>
+                        <p class="mb-4">We have a massive problem. Mark closed 50% of our total revenue this year. He is practically <span class="highlight-red font-bold cursor-help" title="Absolutely necessary">indispensable</span> for our financial goals.</p>
+                        <p class="mb-4">However, I just received three formal complaints from junior staff about his behavior. They claim he is aggressive, yells in meetings, and creates a <span class="highlight-red font-bold cursor-help" title="Harmful work atmosphere">toxic environment</span>. One employee is threatening a lawsuit for <span class="highlight-red font-bold cursor-help" title="Unacceptable behavior">misconduct</span>.</p>
+                        <p class="mb-4">If we fire him, we might miss our targets and face bankruptcy. If we keep him, the team might quit.</p>
+                        <p>I need your recommendation in the War Room ASAP.</p>
+                        <p class="mt-6 font-bold">- Richard</p>
+                    </div>
+                </div>
+
+                <div class="speaking-hub" id="hub-inbox" style="display: block; background: rgba(15,23,42,0.8);">
+                    <p class="text-lg"><strong>Consultant's Task:</strong> Summarize the problem to the CEO in one sentence. What is the main conflict?</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">DECODE TERMINOLOGY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. VOCABULARY CHECK -->
+        <div class="slide">
+            <div class="glass-panel text-center">
+                <h2><i class="fa-solid fa-spell-check"></i> CORPORATE LEXICON</h2>
+                <p>Click the files to decode the crucial terminology for this case.</p>
+                
+                <div class="vocab-grid mt-8">
+                    <div class="vocab-card" onclick="openVocab('Indispensable', '/ˌɪn.dɪˈspen.sə.bəl/', 'Absolutely necessary; impossible to manage without.', 'Because he brings in so much money, the CEO thinks Mark is indispensable.', 'Have you ever felt indispensable at a job?', this)">
+                        <i class="fa-solid fa-gem"></i>
+                        <h3 class="font-display font-bold text-xl text-white">Indispensable</h3>
+                    </div>
+                    <div class="vocab-card" onclick="openVocab('Misconduct', '/ˌmɪsˈkɑːn.dʌkt/', 'Unacceptable or improper behavior, especially by an employee.', 'Yelling at colleagues is considered gross misconduct.', 'What constitutes misconduct in your country?', this)">
+                        <i class="fa-solid fa-gavel"></i>
+                        <h3 class="font-display font-bold text-xl text-white">Misconduct</h3>
+                    </div>
+                    <div class="vocab-card" onclick="openVocab('Severance Package', '/ˈsev.ɚ.əns ˌpæk.ɪdʒ/', 'Pay and benefits an employee receives when they leave employment.', 'If we fire him without cause, we have to pay a massive severance package.', 'Are severance packages generous in your industry?', this)">
+                        <i class="fa-solid fa-money-check-dollar"></i>
+                        <h3 class="font-display font-bold text-xl text-white">Severance</h3>
+                    </div>
+                    <div class="vocab-card" onclick="openVocab('Retaliation', '/rɪˌtæl.iˈeɪ.ʃən/', 'Action taken in return for an injury or offense; revenge.', 'The juniors are afraid of retaliation from Mark if they speak up.', 'Why do people fear retaliation in the workplace?', this)">
+                        <i class="fa-solid fa-fire"></i>
+                        <h3 class="font-display font-bold text-xl text-white">Retaliation</h3>
+                    </div>
+                </div>
+
+                <button class="btn-gold mt-12 hidden" id="btn-v-next" onclick="nextSlide()">PROCEED</button>
+            </div>
+        </div>
+
+        <!-- 6. VOCABULARY SPEED ROUND -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-4xl">
+                <h2><i class="fa-solid fa-bolt"></i> SPEED ROUND</h2>
+                <p class="mb-10 text-xl font-medium">Select the correct missing word.</p>
+                
+                <div class="bg-black/40 border border-white/10 p-8 rounded-2xl w-full mb-6">
+                    <p class="text-2xl text-white mb-6">"If Sarah reports the manager, she is afraid of _________."</p>
+                    <div class="flex gap-4 w-full">
+                        <button class="mcq-btn" onclick="checkMCQ(this, false, '')"><i class="fa-regular fa-circle"></i> Severance</button>
+                        <button class="mcq-btn" onclick="checkMCQ(this, true, 'hub-vr1')"><i class="fa-regular fa-circle"></i> Retaliation</button>
+                    </div>
+                </div>
+
+                <div class="speaking-hub mt-6" id="hub-vr1">
+                    <button class="btn-gold py-3 px-8 text-sm" onclick="nextSlide()">NEXT QUESTION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. VOCABULARY SPEED ROUND 2 -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-4xl">
+                <h2><i class="fa-solid fa-bolt"></i> SPEED ROUND 2</h2>
+                <p class="mb-10 text-xl font-medium">Select the correct missing word.</p>
+                
+                <div class="bg-black/40 border border-white/10 p-8 rounded-2xl w-full mb-6">
+                    <p class="text-2xl text-white mb-6">"The company had to pay him a huge _________ when they fired him."</p>
+                    <div class="flex gap-4 w-full">
+                        <button class="mcq-btn" onclick="checkMCQ(this, true, 'hub-vr2')"><i class="fa-regular fa-circle"></i> Severance package</button>
+                        <button class="mcq-btn" onclick="checkMCQ(this, false, '')"><i class="fa-regular fa-circle"></i> Misconduct</button>
+                    </div>
+                </div>
+
+                <div class="speaking-hub mt-6" id="hub-vr2">
+                    <p class="text-lg"><strong>Vocabulary Secured.</strong> Now let's listen to the evidence.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">PROCEED</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. WITNESS TESTIMONY (Audio Log) -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-4xl">
+                <h2><i class="fa-solid fa-voicemail"></i> WITNESS TESTIMONY</h2>
+                <p class="mb-8 text-xl font-medium text-white">Review the voicemail from the junior employee.</p>
+                
+                <div class="bg-black/60 border border-brand-main p-8 rounded-3xl w-full shadow-[0_0_30px_rgba(0,90,153,0.3)]">
+                    <div class="audio-wave mb-6">
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                    </div>
+                    <p class="text-2xl text-slate-300 italic leading-relaxed font-medium">
+                        "Hi HR... it's Sarah. I can't take it anymore. Yesterday in the client meeting, Mark called my presentation 'garbage' in front of everyone. He said if I complained, he'd make sure I was fired. He brings in the money, so he thinks the rules don't apply to him."
+                    </p>
+                </div>
+
+                <button class="btn-gold mt-10" onclick="nextSlide()">ANALYZE EVIDENCE</button>
+            </div>
+        </div>
+
+        <!-- 9. FACT CHECK 1 (Comprehension) -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-3xl">
+                <h2><i class="fa-solid fa-magnifying-glass"></i> FACT OR FICTION</h2>
+                <p class="mb-10 text-xl font-medium text-white">Based on the CEO's email and the voicemail, which statement is <strong class="text-brand-main">TRUE</strong>?</p>
+                
+                <div class="flex flex-col gap-4 w-full">
+                    <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-fact1')"><i class="fa-regular fa-circle"></i> Mark is struggling to hit his sales targets this year.</button>
+                    <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-fact1')"><i class="fa-regular fa-circle"></i> The CEO has already decided to fire Mark.</button>
+                    <button class="mcq-btn" onclick="checkMCQ(this, true, 'hub-fact1')"><i class="fa-regular fa-circle"></i> Mark's financial success is making it difficult to discipline him.</button>
+                </div>
+
+                <div class="speaking-hub" id="hub-fact1">
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">NEXT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. FACT CHECK 2 -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-3xl">
+                <h2><i class="fa-solid fa-magnifying-glass"></i> FACT OR FICTION 2</h2>
+                <p class="mb-10 text-xl font-medium text-white">What did Mark threaten to do to Sarah?</p>
+                
+                <div class="flex flex-col gap-4 w-full">
+                    <button class="mcq-btn" onclick="checkMCQ(this, true, 'hub-fact2')"><i class="fa-regular fa-circle"></i> He threatened retaliation if she complained.</button>
+                    <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-fact2')"><i class="fa-regular fa-circle"></i> He threatened to cut her severance package.</button>
+                    <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-fact2')"><i class="fa-regular fa-circle"></i> He threatened to resign from the company.</button>
+                </div>
+
+                <div class="speaking-hub" id="hub-fact2">
+                    <p class="text-lg"><strong>Excellent.</strong> The classic "Brilliant Jerk" dilemma. Now, let's look at the grammar we need to discuss hypothetical outcomes.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">PROCEED</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. GRAMMAR: SECOND CONDITIONAL -->
+        <div class="slide">
+            <div class="glass-panel text-left items-start w-full max-w-4xl">
+                <h2 class="w-full justify-start mb-2"><i class="fa-solid fa-book-atlas"></i> STRATEGY FRAMEWORK</h2>
+                <p class="w-full text-left mb-8 font-code uppercase tracking-widest text-sm text-accent font-bold">Grammar: Second Conditional</p>
+                
+                <div class="bg-black/40 border border-white/10 p-10 rounded-2xl w-full border-l-8 border-l-brand-main">
+                    <h3 class="font-display font-black text-2xl text-white mb-4">HYPOTHETICAL SCENARIOS</h3>
+                    <p class="text-lg text-slate-300 mb-8">When discussing business decisions, we use the Second Conditional to talk about <strong>unreal or hypothetical</strong> situations in the present/future.</p>
+                    
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 font-code text-lg text-center mb-8 shadow-inner">
+                        <span class="text-accent font-bold">If</span> + Past Simple, <span class="text-brand-main font-bold">would</span> + Base Verb
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-xl text-white"><i class="fa-solid fa-caret-right text-brand-main mr-2"></i> "<span class="text-accent font-bold">If we fired</span> Mark, we <span class="text-brand-main font-bold">would lose</span> 50% of our revenue."</p>
+                        <p class="text-xl text-white"><i class="fa-solid fa-caret-right text-brand-main mr-2"></i> "<span class="text-accent font-bold">If I were</span> the CEO, I <span class="text-brand-main font-bold">wouldn't tolerate</span> this."</p>
+                    </div>
+                </div>
+
+                <button class="btn-gold w-full mt-10" onclick="nextSlide()">INITIATE PRACTICE</button>
+            </div>
+        </div>
+
+        <!-- 12. GRAMMAR SANDBOX -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-4xl text-center">
+                <h2><i class="fa-solid fa-sliders"></i> DYNAMIC MODELING</h2>
+                <p class="mb-10 text-xl font-medium">Select the ending that makes grammatical and logical sense.</p>
+                
+                <div class="bg-black/50 border border-brand-main p-8 rounded-2xl mb-8 shadow-[0_0_30px_rgba(0,90,153,0.3)]">
+                    <p class="font-display text-3xl text-white font-bold mb-8">"If we <span class="text-accent">ignored</span> the complaints, ..."</p>
+                    
+                    <div class="flex flex-col gap-4" id="sandbox-opts">
+                        <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-sand')"><i class="fa-regular fa-circle"></i> ...the team will be very happy.</button>
+                        <button class="mcq-btn" onclick="checkMCQ(this, true, 'hub-sand')"><i class="fa-regular fa-circle"></i> ...the toxic environment would get worse.</button>
+                        <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-sand')"><i class="fa-regular fa-circle"></i> ...we would lost our top salesman.</button>
+                    </div>
+                </div>
+
+                <div class="speaking-hub" id="hub-sand">
+                    <p class="text-lg"><strong>Correct!</strong> <em>If + past (ignored) -> would + verb (get)</em>.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">NEXT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13. SYNTAX ASSEMBLY -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-5xl text-center">
+                <h2><i class="fa-solid fa-wrench"></i> SYNTAX ASSEMBLY</h2>
+                <p class="mb-8 text-xl font-medium">Drag/click the words to build a correct Second Conditional sentence.</p>
+                
+                <div id="dropZoneSyntax" class="drop-zone"></div>
+                
+                <div class="flex flex-wrap justify-center gap-4" id="wordBankSyntax">
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">fired</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">him,</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">we</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">lose</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">would</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">we</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">If</span>
+                    <span class="word-chip" onclick="moveWord(this, 'dropZoneSyntax', 'If,we,fired,him,,we,would,lose,money.')">money.</span>
+                </div>
+
+                <div class="speaking-hub" id="hub-syn1">
+                    <p class="text-lg"><strong>Syntax Validated!</strong> Read the sentence out loud.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">NEXT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14. ERROR ISOLATION (Fix Conditional) -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-5xl text-center">
+                <h2><i class="fa-solid fa-bug"></i> ERROR ISOLATION</h2>
+                <p class="mb-10 text-xl font-medium text-white">Find and click the <strong class="text-red-400">1 mistake</strong> in the sentence to fix it.</p>
+                
+                <div class="flex flex-wrap justify-center gap-3 text-3xl font-bold bg-[rgba(0,0,0,0.5)] p-10 rounded-3xl border border-[rgba(255,255,255,0.1)] shadow-lg w-full">
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">If</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">I</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-brand-main/40 border-[3px] border-transparent hover:border-brand-main transition text-white" onclick="checkMistakeMega(this, true, 'were')">will be</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">the</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">CEO,</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">I</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">would</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">fire</span>
+                    <span class="px-4 py-2 rounded-xl cursor-pointer hover:bg-white/10 transition text-white" onclick="checkMistakeMega(this, false, '')">him.</span>
+                </div>
+
+                <div class="speaking-hub" id="hub-mistake">
+                    <p class="text-lg"><strong>Consultant's Notes:</strong> "Correct! In the Second Conditional, we use 'were' instead of 'was' or 'will be' for all subjects (If I were, If she were)."</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">ENTER WAR ROOM</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. THE WAR ROOM (Options) -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-5xl text-center">
+                <h2><i class="fa-solid fa-chess-board"></i> THE WAR ROOM</h2>
+                <p class="mb-10 text-xl text-white font-medium">You have three possible paths. Review them carefully.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                    <div class="bg-slate-900 border border-slate-700 p-8 rounded-2xl flex flex-col items-center hover:border-incorrect hover:bg-red-900/20 transition cursor-pointer" onclick="genericCorrect('hub-war')">
+                        <div class="w-16 h-16 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-user-xmark"></i></div>
+                        <h3 class="font-display font-black text-xl text-white mb-4">OPTION A</h3>
+                        <p class="text-slate-300 font-medium">Fire Mark immediately for gross misconduct.</p>
+                    </div>
+                    
+                    <div class="bg-slate-900 border border-slate-700 p-8 rounded-2xl flex flex-col items-center hover:border-gold hover:bg-yellow-900/20 transition cursor-pointer" onclick="genericCorrect('hub-war')">
+                        <div class="w-16 h-16 rounded-full bg-yellow-500/20 text-yellow-500 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h3 class="font-display font-black text-xl text-white mb-4">OPTION B</h3>
+                        <p class="text-slate-300 font-medium">Give him a final written warning and mandatory coaching.</p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 p-8 rounded-2xl flex flex-col items-center hover:border-correct hover:bg-emerald-900/20 transition cursor-pointer" onclick="genericCorrect('hub-war')">
+                        <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-eye-slash"></i></div>
+                        <h3 class="font-display font-black text-xl text-white mb-4">OPTION C</h3>
+                        <p class="text-slate-300 font-medium">Do nothing. Transfer the complaining juniors to another team.</p>
+                    </div>
+                </div>
+
+                <div class="speaking-hub mt-10" id="hub-war">
+                    <p class="text-lg"><strong>Initial Reaction:</strong> Which option seems the most "fair"? Which seems the most "profitable"?</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">WEIGH PROS & CONS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 16. PROS AND CONS SCALE -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-5xl text-center">
+                <h2><i class="fa-solid fa-scale-balanced"></i> IMPACT ANALYSIS</h2>
+                <p class="mb-8 text-xl font-medium">Analyze <strong class="text-red-400">OPTION A (Fire Mark)</strong>. Click a card to assign it as a PRO or a CON.</p>
+                
+                <!-- Cards to Sort -->
+                <div class="flex justify-center gap-4 flex-wrap mb-10" id="pc-cards">
+                    <button class="pc-chip" onclick="sortCard(this, 'con')">"We would lose our best salesman."</button>
+                    <button class="pc-chip" onclick="sortCard(this, 'pro')">"The junior staff would feel respected."</button>
+                    <button class="pc-chip" onclick="sortCard(this, 'con')">"We would have to pay a big severance package."</button>
+                    <button class="pc-chip" onclick="sortCard(this, 'pro')">"It would improve the toxic company culture."</button>
+                </div>
+
+                <div class="pc-container">
+                    <div class="pc-zone pro flex flex-col" id="zone-pro">
+                        <h3 class="font-display font-black text-emerald-400 mb-4 tracking-widest border-b border-emerald-400/30 pb-2">PROS (ADVANTAGES)</h3>
+                        <!-- Dropped Pros here -->
+                    </div>
+                    <div class="pc-zone con flex flex-col" id="zone-con">
+                        <h3 class="font-display font-black text-red-400 mb-4 tracking-widest border-b border-red-400/30 pb-2">CONS (RISKS)</h3>
+                        <!-- Dropped Cons here -->
+                    </div>
+                </div>
+
+                <div class="speaking-hub" id="hub-scale">
+                    <p class="text-lg text-white">All impacts categorized. Now we must learn how to present a difficult decision to the CEO diplomatically.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">NEXT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17. DIPLOMATIC LANGUAGE -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-4xl text-left items-start">
+                <h2 class="w-full justify-start mb-6"><i class="fa-solid fa-comments-dollar"></i> CORPORATE DIPLOMACY</h2>
+                <p class="text-lg text-slate-300 mb-8">When speaking to executives, being too direct can sound aggressive. Use <strong>Hedging</strong> to soften your disagreement.</p>
+                
+                <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-red-950/30 border border-red-500/30 p-6 rounded-2xl">
+                        <div class="text-red-400 font-bold mb-2 uppercase text-sm"><i class="fa-solid fa-xmark mr-2"></i> Too Direct (Rude)</div>
+                        <p class="text-white text-xl font-medium">"You are wrong. We have to fire him."</p>
+                    </div>
+                    <div class="bg-emerald-950/30 border border-emerald-500/30 p-6 rounded-2xl">
+                        <div class="text-emerald-400 font-bold mb-2 uppercase text-sm"><i class="fa-solid fa-check mr-2"></i> Diplomatic (C1/B2)</div>
+                        <p class="text-white text-xl font-medium">"I respectfully disagree. I think we might want to consider letting him go."</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-black/50 border border-white/10 p-6 rounded-xl w-full">
+                    <p class="text-accent font-bold mb-4 font-code uppercase">Useful Phrases to use:</p>
+                    <ul class="text-white space-y-3 text-lg">
+                        <li><i class="fa-solid fa-quote-left text-textDim mr-2"></i> "It seems to me that..."</li>
+                        <li><i class="fa-solid fa-quote-left text-textDim mr-2"></i> "Looking at the long-term, it might be better if..."</li>
+                        <li><i class="fa-solid fa-quote-left text-textDim mr-2"></i> "I understand your concern about the revenue, however..."</li>
+                    </ul>
+                </div>
+
+                <button class="btn-gold w-full mt-10" onclick="nextSlide()">I AM READY</button>
+            </div>
+        </div>
+
+        <!-- 18. DIPLOMACY TRANSLATION -->
+        <div class="slide">
+            <div class="glass-panel w-full max-w-4xl text-center">
+                <h2><i class="fa-solid fa-language"></i> DIPLOMACY TRANSLATION</h2>
+                <p class="mb-10 text-xl font-medium">Select the best diplomatic version of this direct statement.</p>
+                
+                <div class="bg-red-950/30 border border-red-500/50 p-8 rounded-2xl mb-8 shadow-lg">
+                    <p class="font-display text-3xl text-white font-bold">"Option C is a terrible idea."</p>
+                </div>
+                    
+                <div class="flex flex-col gap-4 w-full">
+                    <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-dip')"><i class="fa-regular fa-circle"></i> Option C is very bad for us.</button>
+                    <button class="mcq-btn" onclick="checkMCQ(this, true, 'hub-dip')"><i class="fa-regular fa-circle"></i> I have some concerns about Option C.</button>
+                    <button class="mcq-btn" onclick="checkMCQ(this, false, 'hub-dip')"><i class="fa-regular fa-circle"></i> I strongly hate Option C.</button>
+                </div>
+
+                <div class="speaking-hub" id="hub-dip">
+                    <p class="text-lg"><strong>Smooth.</strong> Let's look at one final dilemma before your pitch.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">NEXT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 19. HR DILEMMA -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-4xl">
+                <h2><i class="fa-solid fa-skull-crossbones"></i> COMPLICATION</h2>
+                <p class="mb-8 text-xl font-medium">A new piece of information has arrived.</p>
+                
+                <div class="bg-black/60 border-l-4 border-yellow-500 p-8 rounded-2xl text-left mb-8">
+                    <p class="text-2xl text-white font-medium leading-relaxed">Mark just found out you are investigating him. He threatens to quit and take his biggest clients to our competitor if you give him a warning.</p>
+                </div>
+                
+                <p class="text-2xl font-bold text-white mb-6">Does this change your decision?</p>
+
+                <div class="flex justify-center gap-6 w-full mb-8">
+                    <button class="btn-outline flex-1 border-emerald-500 text-emerald-500 hover:bg-emerald-500/10" onclick="genericCorrect('hub-dilemma2')">YES, KEEP HIM</button>
+                    <button class="btn-outline flex-1 border-red-500 text-red-500 hover:bg-red-500/10" onclick="genericCorrect('hub-dilemma2')">NO, FIRE HIM NOW</button>
+                </div>
+
+                <div class="speaking-hub" id="hub-dilemma2">
+                    <p class="text-lg"><strong>Teacher:</strong> Debate this! If they keep him, they look weak. If they fire him, the competitor gets stronger. There is no easy answer.</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">NEXT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20. STAND YOUR GROUND -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full">
+                <h2 class="text-4xl font-display font-black text-brand-main mb-6 drop-shadow-lg"><i class="fa-solid fa-balance-scale"></i> STAND YOUR GROUND</h2>
+                <p class="text-2xl text-white font-bold mb-10">Evaluate the following corporate statement.</p>
+                
+                <div class="bg-black/60 p-12 rounded-3xl border-2 border-dashed border-accent text-3xl font-black mb-12 max-w-5xl mx-auto shadow-inner text-white leading-relaxed">
+                    "In business, generating revenue is always more important than having a positive company culture."
+                </div>
+                
+                <div class="agree-container" id="agree-box">
+                    <button class="agree-btn disagree" onclick="selectAgree(this, 'disagree')">DISAGREE</button>
+                    <button class="agree-btn neutral" onclick="selectAgree(this, 'neutral')">NEUTRAL</button>
+                    <button class="agree-btn agree" onclick="selectAgree(this, 'agree')">AGREE</button>
+                </div>
+                
+                <div class="speaking-hub" id="hub-agree">
+                    <p class="text-lg"><strong>Consultant's Notes:</strong> Defend your stance using Hedging and Conditionals ("If a company only cares about money...")</p>
+                    <button class="btn-gold mt-6" onclick="nextSlide()">PREPARE VERDICT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 21. THE VERDICT -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-4xl">
+                <i class="fa-solid fa-gavel text-[5rem] text-accent mb-6"></i>
+                <h1 class="text-5xl font-black mb-6">THE VERDICT</h1>
+                <p class="text-2xl text-white font-medium mb-12">You have 60 seconds to tell the CEO what to do with Mark and justify your choice.</p>
+                
+                <div class="bg-black/60 border-2 border-brand-main p-8 rounded-3xl text-left mb-10 shadow-[0_0_30px_rgba(0,90,153,0.3)]">
+                    <h3 class="text-white font-black text-xl mb-4 uppercase tracking-widest text-brand-main">Checklist:</h3>
+                    <ul class="text-lg text-white space-y-3">
+                        <li><i class="fa-regular fa-square text-accent mr-3"></i> State your decision clearly (Option A, B, or C).</li>
+                        <li><i class="fa-regular fa-square text-accent mr-3"></i> Use the <strong>Second Conditional</strong> ("If we did X, we would Y").</li>
+                        <li><i class="fa-regular fa-square text-accent mr-3"></i> Use <strong>Diplomatic Language</strong>.</li>
+                    </ul>
+                </div>
+
+                <button class="btn-gold text-xl px-12 py-5" onclick="recordVerdict(this)">RECORD DECISION (START TIMER)</button>
+
+                <div class="speaking-hub" id="hub-verdict">
+                    <p class="text-lg"><strong>Teacher:</strong> Listen to their pitch. Then, tell them to proceed to the consequences.</p>
+                    <button class="btn-gold mt-6" onclick="nextSlide()">SEE THE FALLOUT</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 22. THE FALLOUT (RPG) -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-5xl">
+                <h2><i class="fa-solid fa-bomb"></i> THE FALLOUT</h2>
+                <p class="mb-10 text-xl font-medium text-white">Every choice has a consequence. Click the option you chose to face the music.</p>
+                
+                <div class="rpg-grid" id="rpg-container">
+                    <!-- Path A -->
+                    <div class="rpg-card" onclick="triggerRPG(this, 'rpg-a')">
+                        <i class="fa-solid fa-user-xmark text-4xl text-red-500 mb-4"></i>
+                        <h3 class="font-display font-black text-xl text-white mb-2">FIRED MARK</h3>
+                    </div>
+                    <!-- Path B -->
+                    <div class="rpg-card" onclick="triggerRPG(this, 'rpg-b')">
+                        <i class="fa-solid fa-triangle-exclamation text-4xl text-yellow-500 mb-4"></i>
+                        <h3 class="font-display font-black text-xl text-white mb-2">GAVE WARNING</h3>
+                    </div>
+                    <!-- Path C -->
+                    <div class="rpg-card" onclick="triggerRPG(this, 'rpg-c')">
+                        <i class="fa-solid fa-eye-slash text-4xl text-emerald-500 mb-4"></i>
+                        <h3 class="font-display font-black text-xl text-white mb-2">DID NOTHING</h3>
+                    </div>
+                </div>
+
+                <!-- RPG Scenarios (Hidden) -->
+                <div id="rpg-a" class="hidden mt-10 bg-red-950/40 border border-red-500/50 p-8 rounded-2xl text-left pop-in w-full">
+                    <div class="flex items-center gap-4 mb-4"><i class="fa-solid fa-skull-crossbones text-red-500 text-3xl"></i> <h3 class="text-white font-black text-2xl">CONSEQUENCE: LAWSUIT</h3></div>
+                    <p class="text-lg text-white mb-4">Mark is furious. He storms into your office and threatens to sue the company for unfair dismissal, demanding a massive severance package.</p>
+                    <p class="text-accent font-code uppercase text-sm font-bold"><i class="fa-solid fa-user-ninja mr-2"></i> Teacher: Act as Mark. Yell at the student! Student: Defend the termination.</p>
+                    <div class="w-full flex justify-end mt-6"><button class="btn-gold" onclick="nextSlide()">NEXT</button></div>
+                </div>
+
+                <div id="rpg-b" class="hidden mt-10 bg-yellow-950/40 border border-yellow-500/50 p-8 rounded-2xl text-left pop-in w-full">
+                    <div class="flex items-center gap-4 mb-4"><i class="fa-solid fa-face-rolling-eyes text-yellow-500 text-3xl"></i> <h3 class="text-white font-black text-2xl">CONSEQUENCE: ARROGANCE</h3></div>
+                    <p class="text-lg text-white mb-4">You call Mark in for the warning. He laughs, says the juniors are just "weak," and reminds you that he pays your salary.</p>
+                    <p class="text-accent font-code uppercase text-sm font-bold"><i class="fa-solid fa-user-ninja mr-2"></i> Teacher: Act as Arrogant Mark. Dismiss the warning. Student: Assert authority.</p>
+                    <div class="w-full flex justify-end mt-6"><button class="btn-gold" onclick="nextSlide()">NEXT</button></div>
+                </div>
+
+                <div id="rpg-c" class="hidden mt-10 bg-emerald-950/40 border border-emerald-500/50 p-8 rounded-2xl text-left pop-in w-full">
+                    <div class="flex items-center gap-4 mb-4"><i class="fa-solid fa-users-slash text-emerald-500 text-3xl"></i> <h3 class="text-white font-black text-2xl">CONSEQUENCE: RESIGNATION</h3></div>
+                    <p class="text-lg text-white mb-4">A month later, the entire junior team resigns. They expose the toxic culture on LinkedIn. The CEO calls you into his office, furious.</p>
+                    <p class="text-accent font-code uppercase text-sm font-bold"><i class="fa-solid fa-user-ninja mr-2"></i> Teacher: Act as the angry CEO. Blame the CHRO. Student: Justify your inaction.</p>
+                    <div class="w-full flex justify-end mt-6"><button class="btn-gold" onclick="nextSlide()">NEXT</button></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 23. CRISIS MANAGEMENT (WhatsApp) -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full">
+                <h2 class="text-4xl font-display font-black text-brand-main mb-6 drop-shadow-lg"><i class="fa-brands fa-whatsapp text-emerald-400"></i> CRISIS MANAGEMENT</h2>
+                <p class="text-2xl text-white font-bold mb-10">Sarah (the junior) just texted you. Respond appropriately.</p>
+                
+                <div class="phone-ui mx-auto shadow-[0_30px_60px_rgba(0,0,0,0.9)] border-[12px] border-slate-800 h-[650px]">
+                    <div class="phone-notch"></div>
+                    <div class="bg-slate-900 p-5 pt-10 border-b border-slate-700 font-bold text-center text-xl text-white">Sarah (Junior Sales) 🏢</div>
+                    <div class="flex-1 p-5 overflow-y-auto flex flex-col gap-4" id="chat-area">
+                        <div class="msg-received phone-msg">I heard about the decision regarding Mark.</div>
+                        <div class="msg-received phone-msg">I'm feeling very anxious. Am I going to lose my job because I complained?</div>
+                        <div class="typing-indicator" id="typing-dot"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                    </div>
+                    <div class="bg-black p-5 border-t border-slate-800 flex flex-col gap-3" id="chat-opts">
+                        <button class="bg-slate-800 border border-slate-600 p-4 rounded-2xl text-left text-white font-bold hover:bg-brand-main hover:border-white transition shadow-md" onclick="advanceChat(false)">If I were you, I would start looking for a new job just in case.</button>
+                        <button class="bg-slate-800 border border-slate-600 p-4 rounded-2xl text-left text-white font-bold hover:bg-brand-main hover:border-white transition shadow-md" onclick="advanceChat(true)">Absolutely not. We have a strict non-retaliation policy. You are safe.</button>
+                    </div>
+                </div>
+                
+                <div class="speaking-hub" id="hub-chat">
+                    <p class="text-xl text-white font-medium"><strong>Consultant's Notes:</strong> Assuring safety is rule #1 in HR after a complaint. Well done.</p>
+                    <button class="btn-gold mt-6" onclick="nextSlide()">FINAL STEP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 24. DATA RECOVERY (Final Report) -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full max-w-4xl">
+                <h2><i class="fa-solid fa-hard-drive"></i> DATA RECOVERY</h2>
+                <p class="mb-10 text-xl font-medium text-white">Complete the final HR report to close the file.</p>
+                
+                <div class="bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.1)] p-8 rounded-2xl w-full text-xl leading-loose text-slate-200 text-left mb-10 shadow-inner">
+                    "Case Summary: Mark was an 
+                    <select id="rec-1">
+                        <option value="">[ ? ]</option>
+                        <option value="correct">indispensable</option>
+                        <option value="wrong">obnoxious</option>
+                    </select> 
+                    salesman who committed gross 
+                    <select id="rec-2">
+                        <option value="">[ ? ]</option>
+                        <option value="wrong">retaliation</option>
+                        <option value="correct">misconduct</option>
+                    </select> 
+                    against junior staff. The CHRO weighed the pros and cons. 
+                    If we fired him, we 
+                    <select id="rec-3">
+                        <option value="">[ ? ]</option>
+                        <option value="correct">would lose</option>
+                        <option value="wrong">will lose</option>
+                    </select> 
+                    money, but the culture would improve. We informed the CEO using diplomatic language to avoid appearing aggressive."
+                </div>
+                
+                <button class="btn-gold text-xl px-10 py-4" onclick="checkRecoveryMega()" id="rec-btn">SIGN REPORT</button>
+
+                <div class="speaking-hub" id="hub-recovery">
+                    <p class="text-lg"><strong>File Signed.</strong> Read the paragraph out loud to lock in the vocabulary!</p>
+                    <button class="btn-gold mt-6 py-3 px-8 text-sm" onclick="nextSlide()">FINISH SIMULATION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 25. MISSION COMPLETE -->
+        <div class="slide">
+            <div class="glass-panel text-center w-full">
+                <i class="fa-solid fa-building-circle-check text-9xl text-accent mb-10 filter drop-shadow-[0_0_50px_rgba(212,175,55,0.6)] pop-in"></i>
+                <h1 class="text-6xl md:text-7xl font-display font-black text-white mb-6 drop-shadow-lg">CRISIS RESOLVED</h1>
+                <p class="text-3xl text-slate-300 font-medium mb-12">Executive excellence, Director <span class="dyn-name text-brand-main font-bold"></span>!</p>
+                <button class="btn-outline px-10 py-4 text-sm" onclick="location.reload()">RESTART SIMULATION</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER NAV -->
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="footer">
+        <button class="nav-btn" id="prev-btn" onclick="prevSlide()" disabled><i class="fa-solid fa-chevron-left"></i> BACK</button>
+        <div class="font-code text-white font-bold tracking-widest">PHASE <span id="step-id" class="text-accent text-xl mx-2">1</span> / 25</div>
+        <button class="nav-btn next" id="next-btn" onclick="nextSlide()">NEXT <i class="fa-solid fa-chevron-right ml-2"></i></button>
+    </div>
+
+    <script>
+        // --- NAVIGATION STATE ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function updateSlide() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').style.display = (currentSlide === totalSlides - 1) ? 'none' : 'flex';
+            
+            document.getElementById('step-id').innerText = currentSlide + 1;
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+            document.getElementById('slides-container').scrollTop = 0;
+        }
+
+        function nextSlide() { if(currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+        function prevSlide() { if(currentSlide > 0) { currentSlide--; updateSlide(); } }
+
+        function saveNameAndStart() {
+            const input = document.getElementById('s-name');
+            if(input && input.value.trim() !== '') {
+                document.querySelectorAll('.dyn-name').forEach(el => el.innerText = input.value.trim().toUpperCase());
+            }
+            triggerPraise("ACCESS GRANTED");
+            nextSlide();
+        }
+
+        // --- VOCABULARY MODAL ---
+        let vocabOpened = 0;
+        function openVocab(word, phonetic, def, ctx, q, card) {
+            if(!card.classList.contains('opened')) {
+                card.classList.add('opened');
+                card.style.opacity = '0.5';
+                card.style.borderColor = 'var(--brand-main)';
+                vocabOpened++;
+            }
+            
+            document.getElementById('v-word').innerText = word.toUpperCase();
+            document.getElementById('v-phonetic').innerText = phonetic;
+            document.getElementById('v-def').innerText = def;
+            document.getElementById('v-ctx').innerText = `"${ctx}"`;
+            document.getElementById('v-q').innerText = q;
+            
+            const modal = document.getElementById('vocab-modal');
+            modal.style.display = 'flex';
+            setTimeout(() => { modal.style.opacity = '1'; modal.querySelector('.modal-box').style.transform = 'scale(1)'; }, 10);
+
+            if(vocabOpened >= 4) {
+                document.getElementById('btn-v-next').classList.remove('hidden');
+            }
+            triggerPraise("GOOD!");
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.style.opacity = '0';
+            modal.querySelector('.modal-box').style.transform = 'scale(0.95)';
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        }
+
+        // --- MCQ SYSTEM ---
+        function checkMCQ(btn, isCorrect, hubId) {
+            if(btn.parentElement.classList.contains('locked')) return;
+            if(isCorrect) {
+                btn.classList.add('correct');
+                btn.querySelector('i').className = 'fa-solid fa-check-circle mr-[15px]';
+                btn.parentElement.classList.add('locked');
+                
+                if (hubId) document.getElementById(hubId).style.display = 'block';
+                triggerPraise("CORRECT!");
+                
+                Array.from(btn.parentElement.children).forEach(c => { if(c !== btn) c.style.opacity = '0.4'; });
+            } else {
+                btn.classList.add('incorrect', 'shake');
+                btn.querySelector('i').className = 'fa-solid fa-times-circle mr-[15px]';
+                takeDamageVisual();
+                setTimeout(() => {
+                    btn.classList.remove('incorrect', 'shake');
+                    btn.querySelector('i').className = 'fa-regular fa-circle mr-[15px]';
+                }, 800);
+            }
+        }
+
+        function genericCorrect(hubId) {
+            document.getElementById(hubId).style.display = 'block';
+            triggerPraise("GOOD ANALYSIS");
+        }
+
+        // --- SYNTAX BUILDER ---
+        window.buildState = {};
+        function moveWord(chip, dzId, targetArrayStr) {
+            if(chip.classList.contains('used')) return;
+            const targetArray = targetArrayStr.split(',');
+            const word = chip.innerText;
+            const dz = document.getElementById(dzId);
+            
+            const newChip = document.createElement('div');
+            newChip.className = 'word-chip'; 
+            newChip.style.background = 'var(--brand-main)';
+            newChip.style.color = '#fff';
+            newChip.innerText = word;
+            if (!chip.id) chip.id = 'chip_' + Math.random().toString(36).substr(2, 9);
+            newChip.dataset.sourceId = chip.id;
+            
+            newChip.onclick = function() {
+                if(dz.classList.contains('success')) return;
+                dz.removeChild(this); 
+                document.getElementById(this.dataset.sourceId).classList.remove('used');
+                const idx = window.buildState[dzId].lastIndexOf(this.innerText);
+                if(idx !== -1) window.buildState[dzId].splice(idx, 1);
+            };
+            
+            dz.appendChild(newChip); 
+            chip.classList.add('used');
+            
+            if(!window.buildState[dzId]) window.buildState[dzId] = [];
+            window.buildState[dzId].push(word);
+
+            if(window.buildState[dzId].length === targetArray.length) {
+                if(JSON.stringify(window.buildState[dzId]) === JSON.stringify(targetArray)) {
+                    dz.classList.add('success'); 
+                    Array.from(dz.children).forEach(c => { 
+                        c.style.background = 'var(--correct)'; 
+                        c.style.color = '#000'; 
+                        c.style.border = 'none'; 
+                        c.style.cursor = 'default'; 
+                    });
+                    document.getElementById('hub-syn1').style.display = 'block';
+                    triggerPraise("PERFECT SYNTAX");
+                } else {
+                    dz.style.borderColor = 'var(--incorrect)'; 
+                    dz.style.animation = 'shake 0.4s';
+                    takeDamageVisual();
+                    
+                    setTimeout(() => { 
+                        dz.innerHTML = ''; 
+                        dz.style.borderColor = 'rgba(255,255,255,0.2)'; 
+                        dz.style.animation = ''; 
+                        window.buildState[dzId] = []; 
+                        chip.parentElement.querySelectorAll('.word-chip').forEach(c => c.classList.remove('used')); 
+                    }, 1000);
+                }
+            }
+        }
+
+        // --- ERROR ISOLATION ---
+        function checkMistakeMega(span, isMistake, correctWord) {
+            if(span.parentElement.classList.contains('solved')) return;
+            if(isMistake) {
+                span.innerText = correctWord;
+                span.classList.remove('hover:bg-white/10', 'border-transparent');
+                span.classList.add('bg-gradient-to-r', 'from-emerald-600', 'to-emerald-500', 'text-white', 'shadow-[0_0_20px_rgba(16,185,129,0.8)]', 'border-emerald-400');
+                span.parentElement.classList.add('solved');
+                
+                document.getElementById('hub-mistake').style.display = 'block';
+                triggerPraise("CORRECTED");
+            } else {
+                span.classList.add('bg-red-500', 'shake', 'text-white');
+                takeDamageVisual();
+                setTimeout(() => span.classList.remove('bg-red-500', 'shake', 'text-white'), 500);
+            }
+        }
+
+        // --- PROS & CONS SORTER ---
+        let cardsSorted = 0;
+        function sortCard(btn, targetZoneType) {
+            if(btn.classList.contains('sorted')) return;
+            const isCorrect = btn.getAttribute('onclick').includes(targetZoneType);
+            
+            if(isCorrect) {
+                const zone = document.getElementById(targetZoneType === 'pro' ? 'zone-pro' : 'zone-con');
+                btn.onclick = null; 
+                btn.classList.add('sorted', 'pop-in');
+                btn.style.borderColor = targetZoneType === 'pro' ? 'var(--correct)' : 'var(--incorrect)';
+                zone.appendChild(btn);
+                
+                cardsSorted++;
+                triggerPraise();
+
+                if(cardsSorted >= 4) {
+                    document.getElementById('hub-scale').style.display = 'block';
+                    document.getElementById('pc-cards').style.display = 'none';
+                }
+            } else {
+                btn.classList.add('shake');
+                btn.style.borderColor = 'var(--incorrect)';
+                takeDamageVisual();
+                setTimeout(()=> { btn.classList.remove('shake'); btn.style.borderColor = 'var(--darkBorder)'; }, 500);
+            }
+        }
+
+        // --- STAND YOUR GROUND ---
+        function selectAgree(btn, type) {
+            const container = document.getElementById('agree-box');
+            if(container.classList.contains('locked')) return;
+            
+            Array.from(container.children).forEach(b => {
+                b.style.opacity = '0.3';
+                b.style.pointerEvents = 'none';
+            });
+            btn.style.opacity = '1';
+            
+            btn.style.background = type === 'agree' ? 'var(--correct)' : type === 'neutral' ? '#f59e0b' : 'var(--incorrect)';
+            btn.style.color = '#000';
+            container.classList.add('locked');
+            
+            document.getElementById('hub-agree').style.display = 'block';
+            triggerPraise("STANCE LOCKED");
+        }
+
+        // --- THE VERDICT (Pitch) ---
+        function recordVerdict(btn) {
+            btn.style.display = 'none';
+            document.getElementById('hub-verdict').style.display = 'block';
+            startTimer();
+            toggleSidebar('teacher-hud');
+        }
+
+        // --- RPG SELECTOR ---
+        function triggerRPG(card, rpgId) {
+            const container = document.getElementById('rpg-container');
+            if(container.classList.contains('locked')) return;
+            
+            Array.from(container.children).forEach(c => {
+                c.classList.add('dimmed');
+            });
+            card.classList.remove('dimmed');
+            card.classList.add('selected');
+            container.classList.add('locked');
+
+            document.getElementById(rpgId).style.display = 'block';
+            triggerPraise("ROLEPLAY INITIATED");
+        }
+
+        // --- PHONE SIMULATOR ---
+        function advanceChat(isCorrect) {
+            const btn = event.target;
+            if(!isCorrect) { 
+                btn.style.borderColor = 'var(--incorrect)';
+                btn.classList.add('shake');
+                takeDamageVisual();
+                setTimeout(() => { btn.style.borderColor = 'rgba(255,255,255,0.1)'; btn.classList.remove('shake'); }, 500);
+                return; 
+            }
+            
+            const chatOpts = document.getElementById('chat-opts');
+            const chatArea = document.getElementById('chat-area');
+            chatOpts.innerHTML = '';
+            
+            const sentMsg = document.createElement('div');
+            sentMsg.className = 'msg-sent phone-msg text-white font-bold block shadow-[0_0_10px_rgba(0,90,153,0.4)]';
+            sentMsg.innerText = btn.innerText;
+            
+            const typingDot = document.getElementById('typing-dot');
+            if(typingDot) { 
+                chatArea.insertBefore(sentMsg, typingDot); 
+                typingDot.style.display = 'none'; 
+            } else { 
+                chatArea.appendChild(sentMsg); 
+            }
+            
+            chatArea.scrollTop = chatArea.scrollHeight;
+            
+            setTimeout(() => { 
+                document.getElementById('hub-chat').style.display = 'block'; 
+                triggerPraise("EXCELLENT ADVICE!");
+            }, 500); 
+        }
+
+        // --- DATA RECOVERY MEGA DRILL ---
+        function checkRecoveryMega() {
+            const r1 = document.getElementById('rec-1').value;
+            const r2 = document.getElementById('rec-2').value;
+            const r3 = document.getElementById('rec-3').value;
+            const btn = document.getElementById('rec-btn');
+            
+            if(r1 === "correct" && r2 === "correct" && r3 === "correct") {
+                for(let i=1; i<=3; i++) {
+                    let el = document.getElementById('rec-'+i);
+                    el.classList.replace('text-accent', 'text-correct');
+                    el.classList.replace('border-[rgba(255,255,255,0.1)]', 'border-emerald-500');
+                    el.disabled = true;
+                }
+                
+                document.getElementById('hub-recovery').style.display = 'block';
+                btn.style.display = 'none';
+                triggerPraise("DATA RESTORED");
+            } else {
+                btn.classList.add('shake');
+                takeDamageVisual();
+                setTimeout(() => btn.classList.remove('shake'), 500);
+            }
+        }
+
+        // --- TEACHER TOOLS & HUD ---
+        function toggleSidebar(id) {
+            let el = document.getElementById(id);
+            if (!el) return;
+            const main = document.getElementById('slides-container');
+            
+            if(el.classList.contains('open')) {
+                el.classList.remove('open');
+                main.style.transform = 'scale(1) translateX(0)';
+            } else {
+                document.querySelectorAll('.sidebar').forEach(p => p.classList.remove('open'));
+                el.classList.add('open');
+                if (id === 'teacher-hud') main.style.transform = 'scale(0.95) translateX(2vw)';
+                else main.style.transform = 'scale(0.95) translateX(-2vw)';
+            }
+        }
+
+        let hudTimerInt; let hudTime = 60;
+        function startTimer() {
+            clearInterval(hudTimerInt); hudTime = 60;
+            const tEl = document.getElementById('dmTimer');
+            tEl.innerText = "00:60"; tEl.style.color = "#fff";
+            hudTimerInt = setInterval(() => {
+                hudTime--; tEl.innerText = `00:${hudTime < 10 ? '0'+hudTime : hudTime}`;
+                if(hudTime <= 10) tEl.style.color = "var(--incorrect)";
+                if(hudTime <= 0) clearInterval(hudTimerInt);
+            }, 1000);
+        }
+
+        function triggerPraise(customText = "EXCELLENT!", el = null) { 
+            const f = document.getElementById('praise-alert');
+            f.innerText = customText;
+            f.classList.remove('show');
+            void f.offsetWidth; // trigger reflow
+            f.classList.add('show');
+        }
+
+        function takeDamageVisual() {
+            const flash = document.getElementById('damageFlash');
+            if (flash) {
+                flash.style.display = 'block';
+                setTimeout(() => { flash.style.display = 'none'; }, 400);
+            }
+        }
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
